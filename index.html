@@ -135,7 +135,7 @@ h2{font-size:22px;font-weight:700;line-height:30px}
 .trip{border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 8px 24px rgba(79,91,213,.10)}
 .trip .cv{height:100px}.trip .cv img{width:100%;height:100%;object-fit:cover}
 .trip .c{padding:12px 16px 14px}.trip .c b{font-size:17px}
-.tabbar{position:absolute;left:16px;right:16px;bottom:22px;height:62px;border-radius:31px;background:rgba(255,255,255,.86);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--line);box-shadow:0 8px 24px rgba(22,24,39,.08);display:flex;align-items:center;padding:0 6px}
+.tabbar{z-index:5;position:absolute;left:16px;right:16px;bottom:22px;height:62px;border-radius:31px;background:rgba(255,255,255,.86);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--line);box-shadow:0 8px 24px rgba(22,24,39,.08);display:flex;align-items:center;padding:0 6px}
 .tabbar div{flex:1;height:50px;border-radius:25px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;color:var(--ink3);font-weight:500}
 .tabbar div.on{background:var(--tint);color:var(--primary);font-weight:700}
 /* final confirm */
@@ -235,6 +235,49 @@ h2{font-size:22px;font-weight:700;line-height:30px}
 .scard .cnt svg,.dcard .cnt svg{flex-shrink:0}
 .dcard .cnt{display:flex;align-items:center;gap:3px;font:400 12px var(--num);color:var(--ink2);margin-top:8px}
 .dcard .cnt+b{margin-top:2px}
+/* tab bar buttons */
+.tabbar button{flex:1;height:50px;border-radius:25px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;color:var(--ink3);font-weight:500}
+.tabbar button.on{background:var(--tint);color:var(--primary);font-weight:700}
+.sec-h{display:flex;justify-content:space-between;align-items:center;margin:28px 0 10px}
+.sec-h .sec-t{margin:0}
+.sec-h button{width:28px;height:28px;display:flex;align-items:center;justify-content:center;margin-right:-6px}
+.trip[role=button]{cursor:pointer}
+.trip .tt{display:flex;align-items:center;gap:8px}.trip .tt .dots{margin-left:auto;width:28px;height:24px;display:flex;align-items:center;justify-content:center}
+/* spot detail */
+.sd-hero{position:absolute;left:0;right:0;top:0;height:330px;background:var(--sunken)}
+.sd-hero img{width:100%;height:100%;object-fit:cover;display:block}
+.sd-cnt{position:absolute;right:16px;top:272px;height:28px;padding:0 10px;border-radius:14px;background:rgba(22,24,39,.6);color:#fff;font:500 13px var(--num);display:flex;align-items:center}
+.sd-top{position:absolute;left:16px;right:16px;top:50px;display:flex;gap:10px;z-index:4}
+.sd-top button{width:40px;height:40px;border-radius:20px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(22,24,39,.16)}
+.sd-scroll{position:absolute;left:0;right:0;bottom:0;top:100px;border-radius:24px 24px 0 0;overflow-y:auto;overscroll-behavior:contain;z-index:2}
+.sd-sheet{margin-top:200px;background:#fff;border-radius:24px 24px 0 0;padding:24px 20px 130px;min-height:100%;box-shadow:0 -6px 20px rgba(22,24,39,.06)}
+.sd-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.sd-h h1{font-size:26px;font-weight:700;line-height:34px}
+.sd-h span{font:400 14px var(--num);color:var(--ink2);white-space:nowrap;display:flex;gap:4px;align-items:center}
+.sd-tags{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.sd-tags span{height:28px;padding:0 10px;border-radius:8px;background:var(--sunken);font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:4px}
+.sd-tags span.t{background:var(--tint);color:var(--primary7)}
+.sd-row{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:15px}
+.sd-row b{font-weight:700}
+.sd-hours{margin:6px 0 0 30px;font:400 13px var(--num);color:var(--ink2);line-height:22px}
+.sd-acts{display:flex;justify-content:space-between;padding:20px 4px 18px;border-bottom:1px solid var(--line)}
+.sd-acts button{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;color:var(--ink2);width:56px}
+.sd-sec{padding:18px 0;border-bottom:1px solid var(--line)}
+.sd-sec:last-child{border-bottom:none}
+.sd-sec h3{font-size:17px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.sd-sec h3 button{font-size:13px;font-weight:400;color:var(--ink2);display:flex;align-items:center}
+.sd-sec p{font-size:15px;color:var(--ink2);line-height:24px;margin-top:8px}
+.sd-sec p.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.sd-more{font-size:14px;font-weight:700;margin-top:6px}
+.sd-map{margin-top:14px;height:170px;border-radius:14px;overflow:hidden;background:#E9EBEF}
+/* favourites */
+.fv-search{height:44px;border-radius:12px;background:var(--surface);display:flex;align-items:center;gap:8px;padding:0 14px;color:var(--ink3);font-size:15px;margin-top:14px;width:100%}
+.fv-ban{display:block;width:100%;text-align:left;border-radius:14px;background:var(--tint);padding:14px 16px;margin-top:12px}
+.fv-ban b{display:block;font-size:14px}.fv-ban span{font-size:14px;color:var(--primary7);font-weight:500}
+.fv-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.fv-card{height:150px;border-radius:16px;padding:18px 16px;display:flex;flex-direction:column;justify-content:center;text-align:left;background:var(--tint);border:1px solid var(--tintLine)}
+.fv-card b{font-size:18px;font-weight:700;line-height:28px}.fv-card small{font-size:13px;color:var(--ink2);margin-top:4px;line-height:19px;display:flex;align-items:center;gap:2px}
+.fv-card.off{background:var(--surface);border-color:var(--line)}
 /* overlays */
 .ov{position:absolute;inset:0;z-index:20}
 .scrim{position:absolute;inset:0;background:rgba(22,24,39,.42)}
@@ -319,7 +362,17 @@ const I={
  bus:(c='#5B6175',s=14)=>sv('<rect x="5" y="4" width="14" height="13" rx="3"/><path d="M5 11h14M8.5 20l1-3M15.5 20l-1-3"/>',c,s,1.8),
  list:(c='#161827',s=16)=>sv('<path d="M9 7h11M9 12h11M9 17h11M4.5 7h.01M4.5 12h.01M4.5 17h.01"/>',c,s,2.2),
  map:(c='#5B6175',s=16)=>sv('<path d="M9 5 4 7v12l5-2 6 2 5-2V5l-5 2-6-2zM9 5v12M15 7v12"/>',c,s,1.8),
- gear:(c='#161827',s=22)=>sv('<circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4 18 18M6 18l1.6-1.6M16.4 7.6 18 6"/>',c,s,1.9),
+ gear:(c='#161827',s=22)=>sv('<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',c,s,1.8),
+ bag:(c='#5B6175',s=13)=>sv('<rect x="4.5" y="7.5" width="15" height="12.5" rx="2.5"/><path d="M9 7.5V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5v2M9.5 11v5.5M14.5 11v5.5"/>',c,s,2),
+ clock:(c='#5B6175',s=20)=>sv('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',c,s,1.8),
+ globe:(c='#161827',s=24)=>sv('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.6 5.7 3.6 9s-1.1 6.3-3.6 9c-2.5-2.7-3.6-5.7-3.6-9S9.5 5.7 12 3z"/>',c,s,1.6),
+ phone:(c='#161827',s=24)=>sv('<path d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.5V19a1.5 1.5 0 0 1-1.6 1.5C10.5 20 4 13.5 3.5 5.6A1.5 1.5 0 0 1 5 4z"/>',c,s,1.6),
+ ig:(c='#161827',s=24)=>sv('<rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.8 7.2h.01"/>',c,s,1.7),
+ fb:(c='#161827',s=24)=>sv('<path d="M14.5 3.5h-1.8A3.2 3.2 0 0 0 9.5 6.7V10H7v3.2h2.5v7.3h3.2v-7.3h2.4l.4-3.2h-2.8V7.3c0-.6.4-.9 1-.9h1.8z"/>',c,s,1.5),
+ link:(c='#161827',s=24)=>sv('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',c,s,1.7),
+ search:(c='#8A8FA3',s=18)=>sv('<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>',c,s,2),
+ more3:(c='#161827',s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${c}" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>`,
+ bmark:(c='#161827',s=22,f='none')=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${f}" stroke="${c}" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4.5h11v15.5L12 16l-5.5 4V4.5z"/></svg>`,
  spark:(c='#4F5BD5',s=22)=>sv('<path d="M12 3.5c.6 4.3 2.2 5.9 6.5 6.5-4.3.6-5.9 2.2-6.5 6.5-.6-4.3-2.2-5.9-6.5-6.5 4.3-.6 5.9-2.2 6.5-6.5zM18.5 15.5c.3 1.8.9 2.4 2.5 2.7-1.6.3-2.2.9-2.5 2.7-.3-1.8-.9-2.4-2.5-2.7 1.6-.3 2.2-.9 2.5-2.7z"/>',c,s,1.6),
  heart:(c='#fff',s=13)=>sv('<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',c,s,1.9),
  user:(c,s=22)=>sv('<circle cx="12" cy="9" r="3.5"/><path d="M5 20c1.2-3.5 4-5 7-5s5.8 1.5 7 5"/>',c,s,1.8),
@@ -359,6 +412,24 @@ const TRIPS=[
  {n:'北海道雪景',d:'5 天 4 夜・14 個景點',c:'9,700',p:'n_otaru',loc:'北海道',ty:'自然景觀'},
  {n:'東京經典初訪',d:'4 天 3 夜・12 個景點',c:'2.1 萬',p:5,loc:'東京都',ty:'城市經典',id:'tokyo'},
  {n:'東京夜景散策',d:'2 天 1 夜・6 個景點',c:'8,400',p:'n_rainbow',loc:'東京都',ty:'城市經典'}];
+const RECS=[
+ {n:'東京晴空塔',d:'離淺草很近，順路看夜景',c:'3.2 萬',p:'n_skytree'},
+ {n:'台場獨角獸鋼彈',d:'傍晚有變身燈光演出',c:'2.6 萬',p:'n_gundam'},
+ {n:'上野東照宮',d:'就在上野公園，順遊博物館',c:'1.9 萬',p:'n_toshogu'},
+ {n:'表參道之丘',d:'離明治神宮步行 10 分鐘',c:'1.7 萬',p:'n_omohills'}];
+const INFO={
+ '東京晴空塔':['展望台・夜景','4.5','10:00–21:00','東京都墨田區押上 1-1-2','東京地標，高 634 公尺的電波塔。350 公尺的天望甲板與 450 公尺的天望迴廊可俯瞰整個東京，晴天還能遠眺富士山；傍晚到夜間是最熱門的時段。塔下的東京晴空街道有超過 300 間店，可以順便逛街吃飯。'],
+ '伏見稻荷大社':['神社・千本鳥居','4.6','全天開放','京都府京都市伏見區深草藪之內町 68','全日本稻荷神社的總本宮，朱紅色的千本鳥居沿著稻荷山一路往上延伸。清晨或傍晚人比較少，走到半山腰的四辻可以眺望京都市區；全程登頂約需 2 小時。'],
+ '大阪城':['城郭・歷史','4.4','09:00–17:00','大阪府大阪市中央區大阪城 1-1','豐臣秀吉興建的名城，現在的天守閣內是歷史博物館，最上層展望台可以看大阪市景。春天西之丸庭園是賞櫻名所，城外的護城河也可以搭御座船遊覽。'],
+ '淺草寺':['寺廟・古蹟','4.5','06:00–17:00','東京都台東區淺草 2-3-1','東京最古老的寺院，雷門的大紅燈籠是必拍景點。穿過仲見世通商店街可以邊走邊吃人形燒和炸饅頭；晚上寺院點燈，人少很好拍。'],
+ '道頓堀':['美食街・夜景','4.4','全天開放','大阪府大阪市中央區道頓堀','大阪最熱鬧的美食街，固力果跑跑人看板旁的戎橋是打卡點。章魚燒、大阪燒、串炸一次吃齊，晚上霓虹燈最有氣氛，也可以搭運河遊船。'],
+ '澀谷 SKY':['展望台・夜景','4.7','10:00–22:30','東京都澀谷區澀谷 2-24-12','位於澀谷 Scramble Square 頂樓的露天展望台，可以俯瞰澀谷十字路口。日落時段最熱門，建議提早預約門票；頂樓禁止攜帶大型包包，要先寄放置物櫃。'],
+ '富良野花田':['花田・自然','4.5','依農場而異','北海道空知郡中富良野町','7 月中旬前後是薰衣草盛開期，富田農場的彩色花田最有名。夏天以外花田較少，冬天則是滑雪勝地；自駕前往最方便。'],
+ '錦市場':['市場・美食','4.3','約 09:00–18:00','京都府京都市中京區錦小路通','有「京都的廚房」之稱，約 400 公尺長的商店街有上百家店，可以吃到玉子燒、豆乳甜甜圈和京都醃漬物。多數店家傍晚就打烊，建議中午前後來。'],
+ '明治神宮':['神社・森林','4.6','日出–日落','東京都澀谷區代代木神園町 1-1','供奉明治天皇的神社，參道兩旁是約 70 公頃的森林，從原宿站走進來就能感受到都市裡的寧靜。早上人最少，週末有機會看到傳統婚禮。'],
+ '台場獨角獸鋼彈':['地標・動漫','4.5','全天可看','東京都江東區青海 1-1-10','位於 DiverCity Tokyo Plaza 前、約 20 公尺高的實物大獨角獸鋼彈，傍晚後有變身與燈光演出。旁邊就是鋼彈基地，也可以順遊台場海濱公園看彩虹大橋。'],
+ '上野東照宮':['神社・古蹟','4.4','09:00–16:30','東京都台東區上野公園 9-88','供奉德川家康的神社，金色殿的唐門用大量金箔裝飾，非常華麗。就在上野公園裡，可以和東京國立博物館、不忍池排在同一個上午。'],
+ '表參道之丘':['購物・建築','4.2','11:00–20:00','東京都澀谷區神宮前 4-12-10','安藤忠雄設計的購物中心，內部是環繞挑空的螺旋坡道。沿著表參道的櫸木林蔭散步很舒服，秋天樹葉轉紅最漂亮，離明治神宮步行約 10 分鐘。']};
 const JP=['東京都','大阪府','京都府','北海道','沖繩縣'];
 const TYPES=['城市經典','美食','歷史人文','自然景觀','海島度假'];
 const TOKYO={name:'東京經典初訪',meta:'4 天 3 夜・12個景點',saves:'2.1 萬',cover:5,
@@ -396,7 +467,7 @@ let S;
 function reset(noR){S={screen:'home',tripDone:false,mode:null,snap:null,
  dest:[],ds:null,de:null,transport:'大眾運輸',
  hotels:[],hOpen:null,books:[],bOpen:null,
- pref:[],batch:0,flow:null,dd:null,tab:0,more:false,aib:true,f:{sl:'',st:'',tl:'',tt:''},
+ pref:[],batch:0,flow:null,dd:null,spot:null,spotFrom:'home',saved:[],sdMore:false,sdHours:false,homePos:null,tab:0,more:false,aib:true,f:{sl:'',st:'',tl:'',tt:''},
  sheet:null,sub:null,anim:new Set(),skip:[],gen:0};if(!noR)render();}
 const app=document.getElementById('app');
 const scrL=document.createElement('div'),ovL=document.createElement('div');app.append(scrL,ovL);
@@ -425,19 +496,58 @@ function home(){const done=S.tripDone,f=S.f;
  const empty=(k)=>`<div class="empty">沒有符合的${k==='s'?'景點':'行程'}<br><button data-a="clearFilter" data-v="${k}">清除篩選</button></div>`;
  const img=p=>p===null?`<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#E6EEFB,#F4F6FC);color:var(--ink3);font-size:12px">照片待補</div>`:`<img src="${P(p)}" alt="" draggable="false">`;
  const wrap=(id,inner)=>`<div class="hwrap"><div class="hscroll" data-scroll="${id}" data-h="${id}">${inner}</div><button class="harr" data-a="hNext" data-v="${id}" aria-label="往右看更多">${I.right('#161827',20)}</button></div>`;
- const spots=sp.length?wrap('hs1',sp.map(x=>`<button class="scard" data-a="spot" data-v="${x.n}"><div class="im">${img(x.p)}</div><div class="cnt">${I.pin()}${x.c}</div><b>${x.n}</b><small>${x.d}</small></button>`).join('')):empty('s');
- const trips=tr.length?wrap('hs2',tr.map(x=>`<button class="dcard" data-a="${x.id?'openTrip':'noop'}" data-v="${x.id||''}" ${x.id?'':'style="cursor:inherit"'}><div class="im">${img(x.p)}</div><div class="cnt">${I.mark('#5B6175',13)}${x.c}</div><b>${x.n}</b><small>${x.d}</small></button>`).join('')):empty('t');
+ const spots=sp.length?wrap('hs1',sp.map(x=>`<button class="scard" data-a="openSpot" data-v="${x.n}"><div class="im">${img(x.p)}</div><div class="cnt">${I.pin()}${x.c}</div><b>${x.n}</b><small>${x.d}</small></button>`).join('')):empty('s');
+ const trips=tr.length?wrap('hs2',tr.map(x=>`<button class="dcard" data-a="${x.id?'openTrip':'noop'}" data-v="${x.id||''}" ${x.id?'':'style="cursor:inherit"'}><div class="im">${img(x.p)}</div><div class="cnt">${I.bag()}${x.c}</div><b>${x.n}</b><small>${x.d}</small></button>`).join('')):empty('t');
  const tName=S.flow==='copy'?'東京經典初訪':'東京 4 天 3 夜';
+ const nn=S.ds&&S.de?S.de-S.ds:3,tLen=`東京 ${nn+1} 天 ${nn} 夜`;
+ const left=Math.max(0,Math.round((new Date(2026,11,S.ds||18)-new Date(new Date().toDateString()))/864e5));
+ const recs=wrap('hs3',RECS.map(x=>`<button class="scard" data-a="openSpot" data-v="${x.n}"><div class="im">${img(x.p)}</div><div class="cnt">${I.pin()}${x.c}</div><b>${x.n}</b><small>${x.d}</small></button>`).join(''));
+ const head=(t,mt)=>`<div class="sec-h"${mt?` style="margin-top:${mt}px"`:''}><div class="sec-t">${t}</div><button data-a="noop" aria-label="查看全部">${I.right('#5B6175',22)}</button></div>`;
  return `<div class="screen grad">${status()}<div class="body" style="padding-top:8px;padding-bottom:110px" data-scroll="home">
  <div class="hhd"><b>Drift Map</b><div class="avatar"><img src="${IMGS['img/avatar.jpg']}" alt=""></div></div>
  <h2 style="margin-top:22px;font-size:24px">準備下一趟旅程了嗎？</h2><p class="sub">只要幾個簡單問題，馬上幫你排出行程！</p>
  <button class="btn" data-a="start" style="margin-top:20px">${I.plus()}開始規劃</button>
- ${done?`<div class="sec-t" style="margin-top:28px">下一趟旅程</div><button class="trip" data-a="${S.flow==='copy'?'openItin':'noop'}"><div class="cv"><img src="${P(S.flow==='copy'?5:1)}" alt=""></div><div class="c"><div style="display:flex;align-items:center;gap:8px"><b>${tName}</b><span class="badge">還有 ${(S.ds||18)-2} 天出發</span></div><div class="tiny" style="margin-top:4px">2026/${dLabel(S.ds||18)} – ${dLabel(S.de||21)}</div></div></button>`:''}
- <div class="sec-t" style="margin-top:28px">熱門景點推薦</div>
- <div class="fchips">${fchip('sl','所有地點',f.sl)}${fchip('st','所有類型',f.st)}</div>${spots}
- <div class="sec-t" style="margin-top:28px">客製化的行程</div>
+ ${done?`<div class="sec-t" style="margin-top:28px">下一趟旅程</div><div class="trip" role="button" data-a="${S.flow==='copy'?'openItin':'noop'}"><div class="cv"><img src="${P(S.flow==='copy'?5:1)}" alt=""></div><div class="c"><div class="tt"><b>${tName}</b><span class="badge">還有 ${left} 天出發</span><button class="dots" data-a="noop" aria-label="更多選項">${I.more3('#5B6175',20)}</button></div><div class="tiny" style="margin-top:4px">2026/${dLabel(S.ds||18)} – ${dLabel(S.de||21)}</div></div></div>
+ ${head(`為你的 ${tLen} 推薦`)}${recs}`:''}
+ ${head('一鍵複製的精選行程')}
  <div class="fchips">${fchip('tl','所有地點',f.tl)}${fchip('tt','所有類型',f.tt)}</div>${trips}
- </div><div class="tabbar"><div class="on">${I.home('#4F5BD5')}首頁</div><div>${I.cal('#8A8FA3')}行程</div><div>${I.mark('#8A8FA3')}收藏</div><div>${I.user('#8A8FA3')}用戶</div></div></div>`;}
+ ${head('熱門景點推薦')}
+ <div class="fchips">${fchip('sl','所有地點',f.sl)}${fchip('st','所有類型',f.st)}</div>${spots}
+ </div>${tabbar('home')}</div>`;}
+
+function tabbar(on){const T=[['home','首頁',I.home],['trip','行程',I.cal],['fav','收藏',I.mark],['user','用戶',I.user]];
+ return `<div class="tabbar">${T.map(([k,l,ic])=>`<button class="${on===k?'on':''}" data-a="tab" data-v="${k}">${ic(on===k?'#4F5BD5':'#8A8FA3')}${l}</button>`).join('')}</div>`;}
+
+/* ---------- spot detail ---------- */
+function spotScr(){const n=S.spot;const x=SPOTS.find(o=>o.n===n)||RECS.find(o=>o.n===n)||{};const r=RECS.find(o=>o.n===n);const p=(n==='東京晴空塔')?'n_skytree':x.p;
+ const [cat,rt,hr,addr,intro]=INFO[n];const saved=S.saved.includes(n);
+ const cnt=(SPOTS.find(o=>o.n===n)||r).c;
+ const mapSvg=`<svg width="100%" height="100%" viewBox="0 0 350 170" preserveAspectRatio="xMidYMid slice"><rect width="350" height="170" fill="#E9EBEF"/><path d="M-10 30 C80 50 180 10 360 40" stroke="#C9D5E3" stroke-width="16" fill="none"/><g stroke="#fff" stroke-width="9" fill="none"><path d="M90 -10 L150 190"/><path d="M-10 95 L360 110"/><path d="M260 -10 L210 190"/><path d="M-10 150 L360 135"/></g><path d="M175 58c-12 0-21 9-21 21 0 15 21 36 21 36s21-21 21-36c0-12-9-21-21-21z" fill="#4F5BD5"/><circle cx="175" cy="79" r="7" fill="#fff"/></svg>`;
+ return `<div class="screen"><div style="position:absolute;left:0;right:0;top:0;z-index:3;pointer-events:none">${status()}</div><div class="sd-hero"><img src="${P(p)}" alt=""></div><div class="sd-cnt">1 / 8</div>
+ <div class="sd-scroll" data-scroll="spot"><div class="sd-sheet">
+ <div class="sd-h"><h1>${n}</h1><span>★ ${rt} ・ Google</span></div>
+ <div class="sd-tags"><span>${cat}</span><span class="t">${I.bag('#3F48B8',14)}${cnt} 人排入行程</span></div>
+ <button class="sd-row" data-a="sdHours" style="width:100%">${I.clock()}<b>今天開放</b><span style="font-family:var(--num)">${hr}</span>${S.sdHours?I.up('#5B6175',18):I.down('#5B6175',18)}</button>
+ ${S.sdHours?`<div class="sd-hours">${'一二三四五六日'.split('').map(d=>`星期${d}　${hr}`).join('<br>')}</div>`:''}
+ <div class="sd-row">${I.pin('#5B6175',20)}<span>${addr}</span></div>
+ <div class="sd-acts">${[['網站',I.globe],['電話',I.phone],['IG',I.ig],['FB',I.fb],['來源',I.link]].map(([l,ic])=>`<button data-a="toastLink">${ic()}${l}</button>`).join('')}</div>
+ <div class="sd-sec"><h3>簡介</h3><p class="${S.sdMore?'':'clamp'}">${intro}</p><button class="sd-more" data-a="sdMore">${S.sdMore?'收合':'更多'}</button></div>
+ <div class="sd-sec"><h3>位置<button data-a="toastMap">在地圖中開啟 ${I.right('#5B6175',14)}</button></h3><div class="sd-map">${mapSvg}</div></div>
+ </div></div>
+ <div class="sd-top"><button data-a="spotBack" aria-label="返回">${I.back()}</button><span style="flex:1"></span><button data-a="spotSave" aria-label="${saved?'取消收藏':'加入收藏'}">${I.bmark(saved?'#4F5BD5':'#161827',22,saved?'#4F5BD5':'none')}</button><button data-a="noop" aria-label="更多選項">${I.more3()}</button></div>
+ ${tabbar(S.spotFrom==='fav'?'fav':'home')}</div>`;}
+
+/* ---------- favourites tab ---------- */
+function fav(){const n=2+S.saved.length;
+ return `<div class="screen">${status()}<div class="body" style="padding-top:12px;padding-bottom:110px" data-scroll="fav">
+ <h2 style="font-size:28px">收藏</h2>
+ <button class="fv-search" data-a="toastFavIn">${I.search()}搜尋景點名稱或地址</button>
+ <button class="fv-ban" data-a="toastFavIn"><b>需要一次大量匯入 IG 收藏嗎？</b><span>點開查看詳細步驟並匯入 ›</span></button>
+ <div class="sec-t" style="margin-top:22px">國家資料夾</div>
+ <div class="fv-grid"><button class="fv-card" data-a="toastFavIn"><b>無法辨識的地點</b><small>查看待確認地點與未辨識原因</small></button>
+ <button class="fv-card" data-a="toastFavIn"><b>日本</b><small>${n} 個景點 ${I.right('#5B6175',14)}</small></button>
+ <div class="fv-card off"><b>韓國</b><small>尚無收藏</small></div></div>
+ </div>${tabbar('fav')}</div>`;}
 
 /* ---------- popular trip: template & copied itinerary ---------- */
 function tripTabs(){return `<div class="tabs" data-scroll="tabs">${['總覽','Day 1','Day 2','Day 3','Day 4'].map((t,i)=>`<button class="${S.tab===i?'on':''}" data-a="tTab" data-v="${i}">${t}</button>`).join('')}</div>`;}
@@ -608,11 +718,12 @@ function subHTML(){const sb=S.sub;if(!sb)return '';
  return `<div class="ov" style="z-index:30"><div class="scrim${A('sub')}" data-a="closeSub"></div><div class="sheet${A('sub')}" data-scroll="sub"><div class="grab"></div>${head}<div style="margin-top:8px">${sb.opts.map(o=>`<button class="opt ${o.v===sb.cur?'on':''}" data-a="pickOpt" data-v="${o.v}">${o.l}</button>`).join('')}</div></div></div>`;}
 
 /* ---------- render ---------- */
-function screenHTML(){return ({home,basic,lodging,booked,prefs,confirm:confirmScr,gen,trip,itin})[S.screen]();}
+function screenHTML(){return ({home,basic,lodging,booked,prefs,confirm:confirmScr,gen,trip,itin,spot:spotScr,fav})[S.screen]();}
 function keep(root,fn){const m={};root.querySelectorAll('[data-scroll]').forEach(e=>m[e.dataset.scroll]=[e.scrollTop,e.scrollLeft]);fn();root.querySelectorAll('[data-scroll]').forEach(e=>{const v=m[e.dataset.scroll];if(v&&!S.skip.includes(e.dataset.scroll)){e.scrollTop=v[0];e.scrollLeft=v[1];}});}
 function render(scope){scope=scope||'all';
  if(scope==='all')keep(scrL,()=>{scrL.innerHTML=screenHTML();});
  keep(ovL,()=>{ovL.innerHTML=sheetHTML()+subHTML()+ddHTML();});
+ if(S.screen==='home'&&S.homePos){const h=S.homePos;S.homePos=null;const b=scrL.querySelector('[data-scroll=home]');if(b)b.scrollTop=h.y;Object.entries(h.x).forEach(([k,v])=>{const e=scrL.querySelector(`[data-h=${k}]`);if(e)e.scrollLeft=v;});}
  S.anim.clear();S.skip=[];bindInputs();}
 function bindInputs(){scrL.querySelectorAll('.hscroll').forEach(h=>{const arr=h.parentNode.querySelector('.harr');const upd=()=>arr&&arr.classList.toggle('hide',h.scrollLeft+h.clientWidth>=h.scrollWidth-4);upd();h.onscroll=upd;});const q=document.getElementById('destQ');if(q)q.oninput=e=>{S.sheet.q=e.target.value;const pos=e.target.selectionStart;render('ov');const n=document.getElementById('destQ');n.focus();n.setSelectionRange(pos,pos);};
  const h=document.getElementById('hotelQ');if(h)h.oninput=e=>{S.sheet.q=e.target.value;const pos=e.target.selectionStart;render('ov');const n=document.getElementById('hotelQ');n.focus();n.setSelectionRange(pos,pos);};
@@ -656,7 +767,14 @@ app.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||!
  case 'ddPick':{const k=S.dd.k;S.f[k]=v;S.dd=null;S.skip=[k[0]==='s'?'hs1':'hs2'];break;}
  case 'hNext':{const h=scrL.querySelector(`[data-h=${v}]`);if(h)h.scrollBy({left:152,behavior:'smooth'});return;}
  case 'clearFilter':if(v==='s'){S.f.sl='';S.f.st='';}else{S.f.tl='';S.f.tt='';}break;
- case 'spot':toast(`已將「${v}」加入收藏`);return;
+ case 'openSpot':{const b=scrL.querySelector('[data-scroll=home]');S.homePos={y:b?b.scrollTop:0,x:Object.fromEntries([...scrL.querySelectorAll('[data-h]')].map(e=>[e.dataset.h,e.scrollLeft]))};S.spot=v;S.spotFrom='home';S.sdMore=false;S.sdHours=false;go('spot');break;}
+ case 'spotBack':go(S.spotFrom==='fav'?'fav':'home');S.skip=[];break;
+ case 'spotSave':{const k=S.saved.indexOf(S.spot);if(k>=0){S.saved.splice(k,1);toast('已取消收藏');}else{S.saved.push(S.spot);toast('已加入收藏・日本');}break;}
+ case 'sdMore':S.sdMore=!S.sdMore;break;
+ case 'sdHours':S.sdHours=!S.sdHours;break;
+ case 'toastLink':toast('外部連結不在這次測試範圍');return;
+ case 'toastFavIn':toast('收藏內頁不在這次測試範圍');return;
+ case 'tab':if(v==='home'){S.homePos=null;go('home');}else if(v==='fav')go('fav');else if(v==='trip'){if(S.tripDone&&S.flow==='copy'){S.tab=2;S.aib=false;go('itin');}else{toast('行程頁請從首頁「下一趟旅程」進入');return;}}else{toast('用戶頁不在這次測試範圍');return;}break;
  case 'openTrip':if(v!=='tokyo')return;S.tab=0;S.more=false;go('trip');break;
  case 'tTab':S.tab=+v;S.skip=['trip'+v,'itin'+v];break;
  case 'tMore':S.more=!S.more;break;
